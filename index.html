@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Registrasi Mahasiswa</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="form-wrapper">
+        <div class="form-header">
+            <h1>Form Registrasi Mahasiswa</h1>
+        </div>
+
+        <form id="registrasiForm" novalidate>
+            <fieldset>
+                <legend>Informasi Pribadi</legend>
+                <div class="form-group">
+                    <label for="nama">Nama Lengkap</label>
+                    <input type="text" id="nama" class="form-control" autocomplete="off" required>
+                    <div id="namaSuggestions" class="autocomplete-suggestions"></div>
+                </div>
+                <div class="form-group">
+                    <label for="nrp">NRP</label>
+                    <input type="text" id="nrp" class="form-control" placeholder="Contoh: 5025211001" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Mahasiswa (its.ac.id)</label>
+                    <input type="email" id="email" class="form-control" placeholder="nrp@student.its.ac.id" required>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Informasi Akademik</legend>
+                <div class="form-group">
+                    <label for="departemen">Departemen</label>
+                    <select id="departemen" class="form-control" required>
+                        <option value="">Pilih Departemen Anda</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="dosen">Dosen Wali</label>
+                    <select id="dosen" class="form-control" required disabled>
+                        <option value="">Pilih Dosen Wali</option>
+                    </select>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Domisili Mahasiswa</legend>
+                <div class="form-group">
+                    <label for="provinsi">Provinsi</label>
+                    <select id="provinsi" class="form-control" required>
+                        <option value="">Pilih Provinsi</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="kota">Kota/Kabupaten</label>
+                    <select id="kota" class="form-control" required disabled>
+                        <option value="">Pilih Kota/Kabupaten</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="kecamatan">Kecamatan</label>
+                    <select id="kecamatan" class="form-control" required disabled>
+                        <option value="">Pilih Kecamatan</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="kodePos">Kode Pos</label>
+                    <input type="text" id="kodePos" class="form-control" readonly>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Perangkat Pendukung Studi</legend>
+                <div class="form-group">
+                    <label for="perangkat">Jenis Perangkat Utama</label>
+                    <select id="perangkat" class="form-control" required>
+                        <option value="">Pilih Jenis Perangkat</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="merk">Merk Perangkat</label>
+                    <select id="merk" class="form-control" required disabled>
+                        <option value="">Pilih Merk</option>
+                    </select>
+                </div>
+            </fieldset>
+
+            <button type="submit" class="submit-btn">Kirim Data Registrasi</button>
+        </form>
+    </div>
+
+    <div class="modal-overlay" id="successModal">
+        <div class="modal-content">
+            <div class="modal-icon success">&#10003;</div>
+            <h2>Registrasi Berhasil!</h2>
+            <p>Data Anda telah berhasil dikirim. Terima kasih.</p>
+            <button class="modal-close-btn" id="closeSuccessModalBtn">Selesai</button>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="errorModal">
+        <div class="modal-content">
+            <div class="modal-icon error">&times;</div>
+            <h2>Data Tidak Lengkap</h2>
+            <p id="errorMessageText"></p>
+            <button class="modal-close-btn" id="closeErrorModalBtn">Perbaiki</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
